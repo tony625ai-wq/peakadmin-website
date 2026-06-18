@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeakAdmin Solutions | UK Remote Admin Retainers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-blue: #1a2e5a;
+            --gold: #c9a84c;
+            --light-bg: #f8f8f8;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        /* Base Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--navy-blue);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 0.5em;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px; /* Adjusted padding for smaller screens */
+            max-width: 1200px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        nav a {
+            color: var(--white);
+            margin-left: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* CTA Button Styling */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        /* Primary CTA (Hero) */
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--navy-blue);
+            padding: 15px 40px;
+            font-size: 1rem;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #b5963e; /* Slightly darker gold */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Hero Section */
+        #hero {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 80px 0;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            max-width: 900px;
+            text-align: center;
+            line-height: 1.1;
+        }
+        
+        #hero h1 strong {
+            color: var(--gold);
+        }
+
+        #hero p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 2.5rem;
+            color: var(--navy-blue);
+            margin-bottom: 40px;
+        }
+        
+        @media (min-width: 768px) {
+            h2 {
+                font-size: 3rem;
+            }
+        }
+
+        /* Services Section */
+        #services {
+            background-color: var(--light-bg);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .service-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 3px solid var(--gold);
+        }
+
+        .service-item h3 {
+            color: var(--navy-blue);
+            margin-bottom: 10px;
+        }
+
+        /* Pricing Section */
+        #pricing {
+            background-color: var(--white);
+        }
+
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: stretch; /* Ensures cards are the same height */
+        }
+
+        .price-card {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 280px; /* Base width for smaller screens */
+            max-width: 350px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border-bottom: 4px solid var(--navy-blue);
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            color: var(--navy-blue);
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .period {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #777;
+            display: block;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .details li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .details li::before {
+            content: "✓";
+            color: var(--gold);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* Day Rate Card Adjustments */
+        .price-card.day-rate {
+             max-width: none; /* Override general width constraint */
+        }
+
+
+        /* How It Works Section */
+        #how-it-works {
+            background-color: var(--light-bg);
+        }
+
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .step-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .step-card .icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .step-card h3 {
+            font-size: 1.4rem;
+            color: var(--navy-blue);
+        }
+
+        /* FAQ Section */
+        #faq {
+            background-color: var(--navy-blue);
+            padding: 60px 0;
+            color: var(--white);
+        }
+
+        #faq h2 {
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .faq-item {
+            max-width: 800px;
+            margin: 15px auto;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+             background-color: #243a75; /* Slightly lighter blue */
+        }
+        
+        .faq-answer {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 50px 0;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .contact-info p {
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .phone-number {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--navy-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #12203f; /* Slightly darker than navy */
+            color: var(--white);
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex: 1 1 200px; /* Allows wrapping on mobile */
+            margin-bottom: 20px;
+        }
+
+        /* ==================== */
+        /* MEDIA QUERIES (RESPONSIVENESS) */
+        /* ==================== */
+
+        @media (max-width: 1024px) {
+             #hero h1 {
+                font-size: 3rem;
+            }
+            .pricing-grid, .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .price-card {
+                 max-width: 90%; /* Use full width on tablet */
+            }
+        }
+
+        @media (max-width: 768px) {
+             header .container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 0 10px;
+            }
+            
+            nav a {
+                margin: 0 10px;
+                display: inline-block;
+            }
+
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+             .service-grid, .steps-container {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Navigation */
+            header .container {
+                flex-direction: column;
+            }
+            nav {
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            /* CTA Button */
+             .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo">PeakAdmin Solutions</h1>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#how-it-works">Process</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="container">
+        <h1>Scale Your Business with Reliable <strong>Remote Admin Support</strong>.</h1>
+        <p>PeakAdmin provides flexible, professional virtual administrative retainer services tailored for growing small businesses across the UK.</p>
+        <a href="#pricing" class="btn btn-primary">View Pricing Packages</a>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <div class="container">
+            <h2>Seamless Admin Support, Zero Stress.</h2>
+            <div class="service-grid">
+                
+                <div class="service-item">
+                    <h3>🧾 Invoice Processing</h3>
+                    <p>Manage accounts payable and receivable efficiently. We process invoices, track payments, and ensure timely reconciliations so your cash flow remains smooth.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>📧 Supplier Communication</h3>
+                    <p>Act as a dedicated liaison for vendors. From negotiating terms to managing recurring orders, we handle all day-to-day correspondence professionally.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>📂 Purchase Orders & Quotes</h3>
+                    <p>We streamline your procurement process by managing purchase order generation and comparing quotes from various suppliers, ensuring the best value every time.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>📊 Excel Reporting & Data Entry</h3>
+                    <p>Turn raw data into actionable insights. We handle complex spreadsheet manipulation, reporting, and accurate data entry across multiple platforms.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>📈 General Administration</h3>
+                    <p>Need help with filing, calendar management, travel booking, or general back office tasks? We provide flexible support to keep your operations running smoothly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing">
+        <div class="container">
+            <h2>Flexible Pricing for Every Stage of Growth</h2>
+            <p style="margin-bottom: 40px; color: #777;">No contracts. Cancel with 30 days notice.</p>
+
+            <div class="pricing-grid">
+
+                <!-- STARTER CARD -->
+                <div class="price-card" data-plan="starter">
+                    <h3 class="plan-name">Starter</h3>
+                    <span class="period">Per Month</span>
+                    <div class="price">GBP199</div>
+                    <p style="font-size: 0.9rem; margin-top:-15px;">(Up to 15 hours)</p>
+                    
+                    <ul class="details">
+                        <li>Flexible and perfect for new admin needs.</li>
+                        <li>Core task management (invoices, communication).</li>
+                        <li>Basic reporting support.</li>
+                    </ul>
+
+                    <a href="https://buy.stripe.com/test_cNicN779U7rl6CWgQc2ZO00" class="btn btn-primary" style="background-color: var(--navy-blue); color: var(--white);">Get Started</a>
+                </div>
+
+                <!-- PROFESSIONAL CARD -->
+                <div class="price-card" data-plan="professional">
+                    <h3 class="plan-name">Professional</h3>
+                    <span class="period">Per Month</span>
+                    <div class="price">GBP349</div>
+                    <p style="font-size: 0.9rem; margin-top:-15px;">(Up to 30 hours)</p>
+
+                    <ul class="details">
+                        <li>Comprehensive task support and scale-up.</li>
+                        <li>Advanced report generation (Excel).</li>
+                        <li>Full quote comparison management.</li>
+                        <li>Dedicated communication line.</li>
+                    </ul>
+
+                    <a href="https://buy.stripe.com/test_bJe8wRgKu2712mG1Vi2ZO01" class="btn btn-primary">Get Started</a>
+                </div>
+
+                <!-- ENTERPRISE CARD -->
+                <div class="price-card" data-plan="enterprise">
+                    <h3 class="plan-name" style="color: var(--navy-blue);">Enterprise</h3>
+                    <span class="period" style="font-size: 1.2rem; font-weight: bold;">Unlimited Support</span>
+                    <div class="price">GBP599</div>
+                     <p style="font-size: 0.9rem; margin-top:-15px;">(Scale as needed)</p>
+
+                    <ul class="details" style="border-bottom: none;">
+                        <li>End-to-end, unlimited administrative support.</li>
+                        <li>Dedicated account manager.</li>
+                        <li>Prioritisation and scale management.</li>
+                        <li>Full strategic partnership approach.</li>
+                    </ul>
+
+                    <a href="https://buy.stripe.com/test_fZubJ30LwdPJ9P8arO2ZO02" class="btn btn-primary">Get Started</a>
+                </div>
+
+                 <!-- DAY RATE CARD (Special Card) -->
+                <div class="price-card day-rate" style="border-bottom: 4px solid var(--gold);">
+                    <h3 class="plan-name" style="color: var(--navy-blue);">Day Rate</h3>
+                    <span class="period">Per Day</span>
+                    <div class="price">GBP120</div>
+                     <p style="font-size: 0.9rem; margin-top:-15px;">(Flexible ad-hoc needs)</p>
+
+                    <ul class="details">
+                        <li>Ideal for immediate, short-term help.</li>
+                        <li>Perfect for project spikes or audit support.</li>
+                        <li>Quick onboarding and setup.</li>
+                    </ul>
+
+                    <a href="https://buy.stripe.com/test_fZufZjeCm5jde5ogQc2ZO03" class="btn btn-primary" style="background-color: var(--navy-blue); color: var(--white);">Hire Today</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- HOW IT WORKS SECTION -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2>Your Journey to Efficiency in 3 Simple Steps</h2>
+            
+            <div class="steps-container">
+                
+                <div class="step-card">
+                    <span class="icon">&#128227;</span> <!-- Icon: Calendar -->
+                    <h3>1. Consultation</h3>
+                    <p>Book a free consultation call with our team to understand your specific administrative pain points and operational needs.</p>
+                </div>
+
+                <div class="step-card">
+                     <span class="icon">&#128273;</span> <!-- Icon: Handshake -->
+                    <h3>2. Custom Plan & Onboarding</h3>
+                    <p>We recommend the perfect package (Start, Pro, Ent) and onboard your team within 48 hours of agreement.</p>
+                </div>
+
+                <div class="step-card">
+                     <span class="icon">&#128640;</span> <!-- Icon: Chart -->
+                    <h3>3. Seamless Support</h3>
+                    <p>Our remote administrators integrate fully into your workflow, handling everything from accounts to general correspondence flawlessly.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ SECTION -->
+    <section id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <button class="faq-question" style="width: 100%; border: none; text-align: left;" onclick="toggleFAQ(this, 'answer1')">
+                    <span>Q: What is the notice period for cancellation?</span>
+                    <span id="icon1">+</span>
+                </button>
+                <div class="faq-answer" id="answer1">
+                    <div style="padding: 20px; border-top: 1px solid #3a568d;">A: We understand business needs change. You can cancel your service at any time with a minimum of 30 days written notice.</div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" style="width: 100%; border: none; text-align: left;" onclick="toggleFAQ(this, 'answer2')">
+                    <span>Q: Are contracts required?</span>
+                    <span id="icon2">+</span>
+                </button>
+                <div class="faq-answer" id="answer2">
+                    <div style="padding: 20px; border-top: 1px solid #3a568d;">A: Absolutely not. We pride ourselves on flexibility, offering retainer support without long-term binding contracts.</div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" style="width: 100%; border: none; text-align: left;" onclick="toggleFAQ(this, 'answer3')">
+                    <span>Q: What does "unlimited" support cover in the Enterprise package?</span>
+                    <span id="icon3">+</span>
+                </button>
+                <div class="faq-answer" id="answer3">
+                    <div style="padding: 20px; border-top: 1px solid #3a568d;">A: Enterprise provides the capacity for unlimited support hours, meaning our team adapts to your scale without unexpected hourly overages.</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="container">
+            <h2>Ready to Simplify Your Operations?</h2>
+            <p style="margin-bottom: 40px;">Speak directly with our team today to find the perfect solution for your business.</p>
+
+            <div class="contact-grid">
+                
+                <div class="contact-info" style="text-align: left;">
+                    <h3>Call Us</h3>
+                    <p style="font-size: 1.2rem; margin-top: 15px;">Our specialists are ready to discuss your unique needs.</p>
+                    <div class="phone-number">
+                        &#128222; <span style="color: var(--navy-blue);">020 4620 0083</span>
+                    </div>
+                </div>
+
+                <!-- Placeholder for a contact form or location info -->
+                 <div style="flex: 1;">
+                     <h3 style="margin-bottom: 15px;">Alternatively, reach out via email.</h3>
+                     <p>admin@peakadminsolutions.co.uk</p>
+                     <a href="#pricing" class="btn btn-primary" style="margin-top: 20px; width: 200px;">Book a Call</a>
+
+                 </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h3 style="color: var(--gold); margin-bottom: 15px;">PeakAdmin Solutions</h3>
+                <p>Providing reliable, flexible remote administrative support for small to medium businesses across the UK.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <p><a href="#services" style="color: #9ec3ff;">Services</a></p>
+                <p><a href="#pricing" style="color: #9ec3ff;">Pricing</a></p>
+                <p><a href="#faq" style="color: #9ec3ff;">FAQ</a></p>
+            </div>
+
+             <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p class="phone-number" style="font-size: 1.2rem; color: var(--white);">&#128222; 020 4620 0083</p>
+            </div>
+
+        </div>
+        <div style="text-align: center; padding-top: 20px; border-top: 1px solid #2a477c;">
+            &copy; 2024 PeakAdmin Solutions. All rights reserved.
+        </div>
+    </footer>
+
+
+    <script>
+        // JS for FAQ Accordion Functionality
+        function toggleFAQ(button, answerId) {
+            const answer = document.getElementById(answerId);
+            const icon = button.querySelector('span:last-child');
+
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                // Close the answer
+                answer.style.maxHeight = null;
+                answer.style.padding = '0 18px';
+                icon.innerHTML = '+';
+            } else {
+                // Open the answer (set max-height to scroll height plus padding)
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                // Adding a visible top border on open for better structure
+                 const innerDiv = answer.querySelector('div');
+                 if(innerDiv) {
+                     innerDiv.style.paddingTop = '20px';
+                 }
+
+                icon.innerHTML = '−';
+            }
+        }
+    </script>
+
+</body>
+</html>
